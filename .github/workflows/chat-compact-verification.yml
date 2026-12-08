@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c91c7cd01836964ce5c4ac48e8ba98cbfae99d6a
+          ref: a167bb7d3ea2d376d7e4e718455a1e6cd1a42502
           persist-credentials: false
       - uses: maxim-lobanov/setup-xcode@v1
         with:
