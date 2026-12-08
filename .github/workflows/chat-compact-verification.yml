@@ -1,0 +1,27 @@
+name: Full Swift package tests for chat compact
+on:
+  push:
+    branches: [checks/chat-compact]
+permissions:
+  contents: read
+jobs:
+  swift-test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c91c7cd01836964ce5c4ac48e8ba98cbfae99d6a
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Run the complete package on arm64
+        working-directory: app
+        run: |
+          set -o pipefail
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          swift package resolve --only-use-versions-from-resolved-file
+          bash ../scripts/patch-swatex-font-lookup.sh .build/checkouts/SwaTex
+          swift test
